@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Encrypted Chat - Login/Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="card">
+      <h1>Login</h1>
+      <input type="text" id="login-username" placeholder="Username">
+      <input type="password" id="login-password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p>Don't have an account? <a href="#" onclick="showRegister()">Register</a></p>
+    </div>
+
+    <div class="card" id="register-card" style="display:none;">
+      <h1>Register</h1>
+      <input type="text" id="reg-username" placeholder="Username">
+      <input type="password" id="reg-password" placeholder="Password">
+      <button onclick="register()">Register</button>
+      <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+    </div>
+  </div>
+
+  <script>
+    function showRegister() {
+      document.querySelector('.card').style.display = 'none';
+      document.getElementById('register-card').style.display = 'flex';
+    }
+    function showLogin() {
+      document.getElementById('register-card').style.display = 'none';
+      document.querySelector('.card').style.display = 'flex';
+    }
+
+    function register() {
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value.trim();
+      if(!username || !password) return alert("Enter username and password");
+
+      let users = JSON.parse(localStorage.getItem('users') || '{}');
+      if(users[username]) return alert("Username already exists!");
+
+      users[username] = {password};
+      localStorage.setItem('users', JSON.stringify(users));
+      alert("Registered successfully! Please login.");
+      showLogin();
+    }
+
+    function login() {
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+      let users = JSON.parse(localStorage.getItem('users') || '{}');
+
+      if(users[username] && users[username].password === password){
+        localStorage.setItem('currentUser', username);
+        window.location.href = 'chat.html';
+      } else {
+        alert("Invalid username or password");
+      }
+    }
+  </script>
+</body>
+</html>
